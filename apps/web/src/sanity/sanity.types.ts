@@ -250,6 +250,44 @@ export type SanityImageHotspot = {
   width: number;
 };
 
+export type SanityReleaseMetadata = {
+  _type: "sanity.releaseMetadata";
+  title?: string;
+  description?: string;
+  releaseType: "asap" | "scheduled" | "undecided";
+  intendedPublishAt?: string;
+  cardinality?: "many" | "one";
+};
+
+export type SystemRelease = {
+  _id: string;
+  _type: "system.release";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  state?:
+    | "active"
+    | "archiving"
+    | "unarchiving"
+    | "archived"
+    | "published"
+    | "publishing"
+    | "scheduled"
+    | "scheduling";
+  error?: {
+    message?: string;
+  };
+  publishAt?: string;
+  publishedAt?: string;
+  metadata?: SanityReleaseMetadata;
+  finalDocumentStates?: Array<{
+    id?: string;
+    _key: string;
+  }>;
+  userId?: string;
+};
+
 export type Code = {
   _type: "code";
   language?: string;
@@ -371,6 +409,8 @@ export type AllSanitySchemaTypes =
   | Author
   | SanityImageCrop
   | SanityImageHotspot
+  | SanityReleaseMetadata
+  | SystemRelease
   | Code
   | SanityImagePaletteSwatch
   | SanityImagePalette
@@ -605,7 +645,7 @@ export type POSTS_QUERY_RESULT = Array<{
   _createdAt: string;
   title: string;
   description: string;
-  searchContent: string;
+  searchContent: string | null;
   bannerSource: "preset" | "upload";
   presetBanner:
     | "ai-agent"
@@ -709,8 +749,7 @@ export type SANITY_AUTH_USER_QUERY_RESULT = {
 } | null;
 
 // Query TypeMap
-import "@sanity/client";
-declare module "@sanity/client" {
+declare global {
   interface SanityQueries {
     '*[_type == "post"] | order(_createdAt desc)[0...4] {\n  _id,\n  _createdAt,\n  title,\n  description,\n  bannerSource,\n  presetBanner,\n  photo{\n    asset->{\n      _id,\n      url,\n      metadata{\n        lqip\n      }\n    },\n    alt\n  },\n  "slug": slug.current,\n  categories[]->{\n    _id,\n    title,\n    "slug": slug.current\n  },\n  author->{\n    _id,\n    name,\n    "slug": slug.current,\n    avatar\n  }\n}': LATEST_POSTS_QUERY_RESULT;
     '\n  *[_type == "post" && slug.current != $slug] | order(_createdAt desc) [0...$limit] {\n    _id,\n    _createdAt,\n    title,\n    description,\n    bannerSource,\n    presetBanner,\n    photo{\n      asset->{\n        _id,\n        url,\n        metadata{\n          lqip\n        }\n      },\n      alt\n    },\n    "slug": slug.current,\n    categories[]->{\n      _id,\n      title,\n      "slug": slug.current\n    }\n  }\n': FALLBACK_RECOMMENDED_POSTS_QUERY_RESULT;
@@ -723,4 +762,8 @@ declare module "@sanity/client" {
     '*[_type == "post" && defined(slug.current)] | order(_createdAt desc) {\n  "slug": slug.current,\n  title,\n  _createdAt,\n  _updatedAt,\n  bannerSource,\n  presetBanner,\n  photo{\n    asset->{\n      _id,\n      url,\n      metadata{\n        lqip\n      }\n    },\n    alt\n  }\n}': SITEMAP_POSTS_QUERY_RESULT;
     '\n  *[_type == "user" && email == $email][0]{\n    _id,\n    name,\n    email,\n    image,\n    role\n  }\n': SANITY_AUTH_USER_QUERY_RESULT;
   }
+}
+// Lets @sanity/client releases that predate the global registry read it too
+declare module "@sanity/client" {
+  interface SanityQueries extends globalThis.SanityQueries {}
 }
