@@ -37,6 +37,9 @@ minimumReleaseAgeExclude:
   - dompurify@3.4.16
   - sharp@0.35.5
   - shell-quote@1.11.0
+  - "@sanity/cli@8.38.1"
+  - "@sanity/workbench-cli@2.22.2"
+  - "@sanity/cli-build@7.7.0"
 
 overrides:
   browserslist: "4.28.7"
@@ -84,7 +87,7 @@ overrides:
   "dompurify@<3.4.9": ">=3.4.9"
   "dompurify@>=3.0.0 <=3.4.7": ">=3.4.8"
   "dompurify@<=3.4.6": ">=3.4.7"
-  dompurify: "3.4.17"
+  dompurify: "3.5.0"
   "nanoid@<4": "3.3.18"
   "markdown-it@<14.3.3": "14.3.3"
   "@humanfs/node@<0.16.8": "0.16.8"
@@ -99,5 +102,7 @@ overrides:
   "cross-spawn@>=7.0.0 <7.1.0": "7.1.2"
   "terser@>=5.0.0 <5.51.3": "5.51.4"
   "glob@>=9.0.0 <14.0.2": "14.0.3"
+  # skills still declares tar 7; it only uses tar.x({ file }) and ReadEntry, which tar 8 keeps.
+  "skills>tar": "8.1.0"
   # Metro 0.87.1 removes image-size and its two high-severity advisories.
   metro-config@0.87.0: 0.87.1
