@@ -41,6 +41,8 @@ export default function LangSwitcher({
     const targetUrl = `${newPathName}${window.location.search}`;
 
     persistLocaleCookie(newValue);
+    // 切換語系刻意整頁重新載入，讓新語系的 cookie、<html lang> 與字典一次到位（原本 router.push 版本有語系切換問題）
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     window.location.assign(targetUrl);
     setAnchorEl(null);
   };
