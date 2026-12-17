@@ -40,6 +40,9 @@ minimumReleaseAgeExclude:
   - "@sanity/cli@8.38.1"
   - "@sanity/workbench-cli@2.22.2"
   - "@sanity/cli-build@7.7.0"
+  - "@sanity/cli-build@7.7.5"
+  - vite@8.1.7
+  - semver@5.7.3 || 6.3.2 || 7.8.6
 
 overrides:
   browserslist: "4.28.7"
@@ -79,7 +82,7 @@ overrides:
   "@babel/plugin-transform-modules-systemjs@>=7.12.0 <=7.29.3": ">=7.29.4"
   "esbuild@>=0.17.0 <0.28.1": ">=0.28.1"
   "form-data@>=4.0.0 <4.0.6": ">=4.0.6"
-  vite: "8.1.6"
+  vite: "8.1.7"
   "js-yaml@<4.3.2": "4.3.2"
   "@babel/core@<=7.29.0": ">=7.29.6"
   "dompurify@<3.4.7": ">=3.4.7"
@@ -102,6 +105,11 @@ overrides:
   "cross-spawn@>=7.0.0 <7.1.0": "7.1.2"
   "terser@>=5.0.0 <5.51.3": "5.51.4"
   "glob@>=9.0.0 <14.0.2": "14.0.3"
+  "semver@<5.7.3": "5.7.3"
+  "semver@>=6.0.0 <6.3.2": "6.3.2"
+  "semver@>=7.0.0 <7.8.6": "7.8.6"
+  # cli-build 7.7.5 drops node-html-parser, removing the vulnerable css-what 6 chain.
+  "@sanity/cli-build@<7.7.5": "7.7.5"
   # skills still declares tar 7; it only uses tar.x({ file }) and ReadEntry, which tar 8 keeps.
   "skills>tar": "8.1.0"
   # Metro 0.87.1 removes image-size and its two high-severity advisories.
