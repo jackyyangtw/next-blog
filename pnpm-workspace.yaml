@@ -47,7 +47,7 @@ minimumReleaseAgeExclude:
 overrides:
   browserslist: "4.28.7"
   decode-uri-component: "0.5.1"
-  minimatch: "11.0.10"
+  minimatch: "11.0.25"
   "rollup@>=4.0.0 <4.59.0": "4.59.0"
   "ajv@<6.14.0": "6.14.0"
   "immutable@<4.3.8": ">=4.3.8"
@@ -110,7 +110,9 @@ overrides:
   "semver@>=7.0.0 <7.8.6": "7.8.6"
   # cli-build 7.7.5 drops node-html-parser, removing the vulnerable css-what 6 chain.
   "@sanity/cli-build@<7.7.5": "7.7.5"
+  "tar@>=8.0.0 <8.2.3": "8.2.3"
+  "ua-parser-js@>=1.0.0 <1.0.42": "1.0.42"
   # skills still declares tar 7; it only uses tar.x({ file }) and ReadEntry, which tar 8 keeps.
-  "skills>tar": "8.1.0"
+  "skills>tar": "8.2.3"
   # Metro 0.87.1 removes image-size and its two high-severity advisories.
   metro-config@0.87.0: 0.87.1
