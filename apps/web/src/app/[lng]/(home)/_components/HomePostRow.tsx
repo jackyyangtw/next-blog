@@ -1,4 +1,5 @@
 import { rem } from "./homeStyles";
+import { getHomePostMeta } from "./postMeta";
 import { primitiveTokens } from "@jacky-dev/design-tokens";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
@@ -17,15 +18,7 @@ export default function HomePostRow({
   lng: Locale;
 }) {
   const bannerSrc = getPostBannerImageSrc(post, { width: 480, height: 300 });
-  const date = new Date(post._createdAt)
-    .toISOString()
-    .slice(0, 10)
-    .replaceAll("-", ".");
-  const categories = (post.categories ?? [])
-    .map((category) => category?.title)
-    .filter(Boolean)
-    .slice(0, 2)
-    .join(" / ");
+  const { date, categories } = getHomePostMeta(post);
 
   return (
     <Box

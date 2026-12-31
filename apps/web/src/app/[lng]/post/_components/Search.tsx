@@ -10,7 +10,7 @@ import { SearchRounded as SearchRoundedIcon } from "@mui/icons-material";
 import IconButton from "@mui/material/IconButton";
 import { CloseRounded as CloseRoundedIcon } from "@mui/icons-material";
 import Typography from "@mui/material/Typography";
-import { semanticTokens } from "@jacky-dev/design-tokens";
+import { webSemanticTokens } from "@jacky-dev/design-tokens";
 
 import { useSetPostsQueryParams, usePostsQueryParams } from "../_hooks";
 
@@ -25,15 +25,15 @@ const searchInputSx = {
   },
   "&.Mui-focused": {
     outline: "none",
-    borderColor: semanticTokens.light.primary,
-    boxShadow: `inset 0 0 0 1px ${semanticTokens.light.primary}, 0 0 0 3px color-mix(in srgb, ${semanticTokens.light.primary} 24%, transparent)`,
+    borderColor: webSemanticTokens.light.primary,
+    boxShadow: `inset 0 0 0 1px ${webSemanticTokens.light.primary}, 0 0 0 3px color-mix(in srgb, ${webSemanticTokens.light.primary} 24%, transparent)`,
     "& .MuiOutlinedInput-notchedOutline": {
       border: 0,
     },
   },
   ".dark &.Mui-focused": {
-    borderColor: semanticTokens.dark.primary,
-    boxShadow: `inset 0 0 0 1px ${semanticTokens.dark.primary}, 0 0 0 3px color-mix(in srgb, ${semanticTokens.dark.primary} 24%, transparent)`,
+    borderColor: webSemanticTokens.dark.primary,
+    boxShadow: `inset 0 0 0 1px ${webSemanticTokens.dark.primary}, 0 0 0 3px color-mix(in srgb, ${webSemanticTokens.dark.primary} 24%, transparent)`,
   },
 } as const;
 

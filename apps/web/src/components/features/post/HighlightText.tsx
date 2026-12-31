@@ -1,5 +1,5 @@
 import Box from "@mui/material/Box";
-import { semanticTokens } from "@jacky-dev/design-tokens";
+import { webSemanticTokens } from "@jacky-dev/design-tokens";
 import { getHighlightParts } from "./getHighlightParts";
 
 interface HighlightTextProps {
@@ -8,15 +8,15 @@ interface HighlightTextProps {
 }
 
 const highlightedTextSx = {
-  backgroundColor: `color-mix(in srgb, ${semanticTokens.light.primary} 24%, transparent)`,
-  color: semanticTokens.light.primary,
+  backgroundColor: `color-mix(in srgb, ${webSemanticTokens.light.primary} 24%, transparent)`,
+  color: webSemanticTokens.light.primary,
   fontWeight: 800,
   borderRadius: 0.5,
   px: 0.25,
   boxDecorationBreak: "clone",
   ".dark &": {
-    backgroundColor: `color-mix(in srgb, ${semanticTokens.dark.primary} 24%, transparent)`,
-    color: semanticTokens.dark.primary,
+    backgroundColor: `color-mix(in srgb, ${webSemanticTokens.dark.primary} 24%, transparent)`,
+    color: webSemanticTokens.dark.primary,
   },
 } as const;
 

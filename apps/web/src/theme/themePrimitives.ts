@@ -1,6 +1,6 @@
 import type { Shadows } from "@mui/material/styles";
 import { createTheme, alpha } from "@mui/material/styles";
-import { primitiveTokens, semanticTokens } from "@jacky-dev/design-tokens";
+import { primitiveTokens, webSemanticTokens } from "@jacky-dev/design-tokens";
 
 declare module "@mui/material/Paper" {
   interface PaperPropsVariantOverrides {
@@ -29,8 +29,15 @@ declare module "@mui/material/styles" {
 }
 
 const defaultTheme = createTheme();
-export const { brand, gray, green, orange, red } = primitiveTokens.color;
-const { light: lightTokens, dark: darkTokens } = semanticTokens;
+export const {
+  sunset: brand,
+  dusk: gray,
+  green,
+  orange,
+  red,
+} = primitiveTokens.color;
+const aqua = primitiveTokens.color.brand;
+const { light: lightTokens, dark: darkTokens } = webSemanticTokens;
 
 export const colorSchemes = {
   light: {
@@ -42,9 +49,9 @@ export const colorSchemes = {
         contrastText: brand[50],
       },
       info: {
-        light: brand[100],
-        main: brand[300],
-        dark: brand[600],
+        light: aqua[100],
+        main: aqua[300],
+        dark: aqua[600],
         contrastText: gray[50],
       },
       warning: {
@@ -92,10 +99,10 @@ export const colorSchemes = {
         dark: brand[700],
       },
       info: {
-        contrastText: brand[300],
-        light: brand[500],
-        main: brand[700],
-        dark: brand[900],
+        contrastText: aqua[300],
+        light: aqua[500],
+        main: aqua[700],
+        dark: aqua[900],
       },
       warning: {
         light: orange[400],

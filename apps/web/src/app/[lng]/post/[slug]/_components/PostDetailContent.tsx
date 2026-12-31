@@ -15,7 +15,7 @@ import {
 } from "@mui/icons-material";
 import { alpha, type SxProps, type Theme } from "@mui/material/styles";
 import Link from "next/link";
-import { semanticTokens } from "@jacky-dev/design-tokens";
+import { webSemanticTokens } from "@jacky-dev/design-tokens";
 
 import FavoriteButton from "@/app/[lng]/post/[slug]/_components/FavoriteButton";
 import Banner from "@/app/[lng]/post/[slug]/_components/Banner";
@@ -42,15 +42,15 @@ const backToPostsButtonSx: SxProps<Theme> = (theme) => ({
   minHeight: 44,
   px: 2.5,
   borderRadius: 1.5,
-  borderColor: alpha(semanticTokens.light.primary, 0.24),
-  backgroundColor: alpha(semanticTokens.light.primary, 0.035),
+  borderColor: alpha(webSemanticTokens.light.primary, 0.24),
+  backgroundColor: alpha(webSemanticTokens.light.primary, 0.035),
   fontWeight: 700,
   "&:hover": {
-    borderColor: alpha(semanticTokens.light.primary, 0.45),
-    backgroundColor: alpha(semanticTokens.light.primary, 0.09),
+    borderColor: alpha(webSemanticTokens.light.primary, 0.45),
+    backgroundColor: alpha(webSemanticTokens.light.primary, 0.09),
   },
   "&:focus-visible": {
-    outline: `3px solid ${alpha(semanticTokens.light.primary, 0.4)}`,
+    outline: `3px solid ${alpha(webSemanticTokens.light.primary, 0.4)}`,
   },
   ...theme.applyStyles("dark", {
     borderColor: alpha(theme.palette.primary.light, 0.26),

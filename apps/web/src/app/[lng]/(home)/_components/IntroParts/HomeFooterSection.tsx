@@ -2,15 +2,17 @@ import { primitiveTokens } from "@jacky-dev/design-tokens";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { bodyCopySx, rem } from "../homeStyles";
+import AuthorProfile from "./AuthorProfile";
 import SectionHeading from "./SectionHeading";
 import type { HomePageT } from "./types";
 
 export default function HomeFooterSection({ t }: { t: HomePageT }) {
   return (
     <Box component="section" aria-labelledby="contact-heading">
-      <SectionHeading id="contact-heading">
+      <SectionHeading id="contact-heading" number="04">
         {t("about.section_title")}
       </SectionHeading>
+      <AuthorProfile exploring={t("hero.exploring")} />
       <Typography component="p" sx={bodyCopySx}>
         {t("about.description")}
       </Typography>

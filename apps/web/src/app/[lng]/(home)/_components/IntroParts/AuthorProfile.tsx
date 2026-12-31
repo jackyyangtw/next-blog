@@ -1,37 +1,26 @@
-import { rem } from "../homeStyles";
 import { primitiveTokens } from "@jacky-dev/design-tokens";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Image from "next/image";
+import { rem } from "../homeStyles";
+
+const AVATAR_SIZE = 72;
 
 export default function AuthorProfile({ exploring }: { exploring: string }) {
   return (
     <Box
-      component="aside"
-      aria-label="Jacky Yang"
       sx={{
-        minWidth: 0,
-        p: {
-          xs: rem(primitiveTokens.space.md),
-          sm: rem(primitiveTokens.space.lg),
-        },
-        bgcolor: "action.hover",
-        borderRadius: rem(primitiveTokens.radius.sm),
-        display: "grid",
-        gridTemplateColumns: {
-          xs: "64px minmax(0, 1fr)",
-          sm: "minmax(0, 1fr)",
-        },
+        display: "flex",
         alignItems: "center",
         gap: rem(primitiveTokens.space.md),
-        textAlign: { xs: "left", sm: "center" },
+        mb: rem(primitiveTokens.space.lg),
       }}
     >
       <Box
         sx={{
-          justifySelf: "center",
-          width: { xs: 56, sm: 88, md: 116, lg: 144 },
-          height: { xs: 56, sm: 88, md: 116, lg: 144 },
+          flexShrink: 0,
+          width: AVATAR_SIZE,
+          height: AVATAR_SIZE,
           position: "relative",
           borderRadius: rem(primitiveTokens.radius.full),
           overflow: "clip",
@@ -41,8 +30,7 @@ export default function AuthorProfile({ exploring }: { exploring: string }) {
           src="/images/avatar.jpg"
           alt="Jacky Yang"
           fill
-          loading="eager"
-          sizes="(max-width: 599px) 56px, (max-width: 899px) 88px, (max-width: 1199px) 116px, 144px"
+          sizes={`${AVATAR_SIZE}px`}
           style={{ objectFit: "cover", objectPosition: "center 42%" }}
         />
       </Box>
@@ -50,7 +38,7 @@ export default function AuthorProfile({ exploring }: { exploring: string }) {
         <Typography
           component="p"
           sx={{
-            fontSize: rem(primitiveTokens.typography.small),
+            fontSize: rem(primitiveTokens.typography.body),
             fontWeight: 600,
           }}
         >
@@ -61,7 +49,6 @@ export default function AuthorProfile({ exploring }: { exploring: string }) {
           sx={{
             fontSize: rem(primitiveTokens.typography.small),
             color: "text.secondary",
-            lineHeight: 1.7,
           }}
         >
           Frontend Engineer
@@ -69,24 +56,12 @@ export default function AuthorProfile({ exploring }: { exploring: string }) {
         <Typography
           component="p"
           sx={{
-            fontFamily: primitiveTokens.fontFamily.monospace.join(", "),
-            fontSize: rem(primitiveTokens.typography.caption),
-            color: "text.secondary",
-            mt: rem(primitiveTokens.space.md),
-            mb: rem(primitiveTokens.space.xs),
-          }}
-        >
-          {exploring}
-        </Typography>
-        <Typography
-          component="p"
-          sx={{
             fontSize: rem(primitiveTokens.typography.caption),
             color: "text.secondary",
             lineHeight: 1.7,
           }}
         >
-          Next.js · React · Web&nbsp;Architecture
+          {exploring}: Next.js · React · Web&nbsp;Architecture
         </Typography>
       </Box>
     </Box>

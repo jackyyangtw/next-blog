@@ -37,7 +37,10 @@ for (const { path, label } of previewSources) {
     if (!previewPath) {
       throw new Error("文章預覽連結缺少網址");
     }
-    const articlePath = previewPath.replace(/\/preview$/, "");
+    // 文章內容只有繁體中文，所有語系的標準網址都指向 zh-TW。
+    const canonicalPath = previewPath
+      .replace(/^\/en\//, "/zh-TW/")
+      .replace(/\/preview$/, "");
     const backgroundLink = await previewLink.elementHandle();
     if (!backgroundLink) {
       throw new Error("找不到背景頁面的文章預覽連結");
@@ -82,6 +85,6 @@ for (const { path, label } of previewSources) {
           .getAttribute("href");
         return canonical ? new URL(canonical).pathname : null;
       })
-      .toBe(articlePath);
+      .toBe(canonicalPath);
   });
 }

@@ -4,9 +4,16 @@
     "description": "Learn by building. Frontend development notes."
   },
   "hero": {
-    "title_line_1": "I'm Jacky,",
-    "title_line_2": "and these are my frontend notes.",
-    "philosophy": "Breaking complex frontend problems into code we can maintain.",
+    "intro": "I'm Jacky, and these are my frontend notes.",
+    "title_lead": "Breaking complex frontend problems into ",
+    "title_accent": "code we can maintain",
+    "title_tail": ".",
+    "diagram": {
+      "label": "Diagram: code tangled in Dashboard.tsx is split into useOrders.ts, uiStore.ts, and OrderTable.tsx",
+      "server": "server data",
+      "ui": "UI state",
+      "view": "view only"
+    },
     "exploring": "Currently exploring",
     "description": "Problems from building with React, Next.js, and TypeScript, along with the trade-offs and fixes I found along the way.",
     "cta": "Read all posts"

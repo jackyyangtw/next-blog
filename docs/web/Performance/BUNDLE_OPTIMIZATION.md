@@ -433,29 +433,13 @@ Next.js 16.3 已預設優化 `@mui/material`、`@mui/icons-material` 與 `react-
 
 ---
 
-## P2：收窄首頁 Client Component boundaries
+## ✅ P2：收窄首頁 Client Component boundaries
 
-### 可直接檢查的元件
+### 現況
 
-以下元件目前有 `"use client"`，但本身沒有 state、effect、event handler 或 browser API：
+首頁改版後，`HeroSystemGraph`、`HeroMotionFrame`、`TransitionFrame`、`TrackingLight` 等舊動畫元件已移除。首頁自有的區塊都是 Server Component。
 
-```text
-apps/web/src/app/[lng]/(home)/_components/IntroParts/HeroSystemGraph.tsx
-apps/web/src/app/[lng]/(home)/_components/IntroParts/HeroMotionFrame.tsx
-```
-
-可以先確認移除 directive 後是否仍能由 MUI 正常輸出樣式。由於內部 MUI 元件本身可能仍是 Client Component，單純移除 directive 的 bundle 收益可能有限，但能避免不必要地擴大 client ownership。
-
-### 需要產品取捨的元件
-
-`TransitionFrame` 使用 IntersectionObserver、React state 與 MUI Fade/Grow/Slide，因此確實需要 client runtime。若動畫不是核心功能，可考慮：
-
-- CSS animation
-- `prefers-reduced-motion`
-- 單一共用 IntersectionObserver
-- 對 below-the-fold 區塊使用較小的 client animation wrapper
-
-`TrackingLight` 需要 pointer tracking，但目前持續執行 requestAnimationFrame loop。這主要是 runtime CPU 問題，不是 bundle 問題，應另以 Performance panel 檢查。
+首屏的拆解動畫（`IntroParts/HeroDecomposition.tsx`）只使用 CSS keyframes，並支援 `prefers-reduced-motion`。之後新增首頁動畫時，優先沿用這個做法；確實需要瀏覽器 API 時，才建立範圍最小的 client wrapper。
 
 ### 驗收條件
 

@@ -17,6 +17,7 @@ import ColorModeIconDropdown from "@/components/theme/ColorModeDropdown";
 
 // ------------- next -------------
 import NextLink from "next/link";
+import { usePathname } from "next/navigation";
 
 // ------------- components -------------
 import NavLinks from "./NavLinks";
@@ -45,15 +46,15 @@ const StyledToolbar = styled(Toolbar, {
   minHeight: 56,
   backgroundColor: theme.vars
     ? `rgba(${theme.vars.palette.background.defaultChannel} / ${
-        scrolled ? 0.78 : 0.4
+        scrolled ? 0.92 : 0.4
       })`
-    : alpha(theme.palette.background.default, scrolled ? 0.78 : 0.4),
-  boxShadow: (theme.vars || theme).shadows[scrolled ? 3 : 1],
+    : alpha(theme.palette.background.default, scrolled ? 0.92 : 0.4),
+  boxShadow: (theme.vars || theme).shadows[1],
   padding: "8px 16px",
   [theme.breakpoints.up("md")]: {
     padding: "8px 24px",
   },
-  transition: theme.transitions.create(["background-color", "box-shadow"], {
+  transition: theme.transitions.create("background-color", {
     duration: theme.transitions.duration.shorter,
   }),
 }));
@@ -70,10 +71,13 @@ export default function AppAppBar({
     () => getNavLinks(lng, labels.navigation),
     [lng, labels.navigation],
   );
+  const isHome = usePathname() === `/${lng}`;
   const scrolled = useScrollTrigger({
     disableHysteresis: true,
     threshold: 0,
   });
+  // 首頁讓選單懸浮在夕陽橫幅上；內容頁則需要整條背景遮住經過的圖文。
+  const showBackdrop = scrolled && !isHome;
   const toggleDrawer = (newOpen: boolean) => () => {
     setOpen(newOpen);
   };
@@ -85,20 +89,23 @@ export default function AppAppBar({
         enableColorOnDark
         sx={(theme) => ({
           boxShadow: 0,
-          bgcolor: scrolled
+          bgcolor: showBackdrop
             ? theme.vars
               ? `rgba(${theme.vars.palette.background.defaultChannel} / 0.64)`
               : alpha(theme.palette.background.default, 0.64)
             : "transparent",
-          backdropFilter: scrolled ? "blur(24px) saturate(140%)" : "none",
-          WebkitBackdropFilter: scrolled ? "blur(24px) saturate(140%)" : "none",
+          backdropFilter: showBackdrop ? "blur(24px) saturate(140%)" : "none",
+          WebkitBackdropFilter: showBackdrop
+            ? "blur(24px) saturate(140%)"
+            : "none",
           backgroundImage: "none",
+          // 沒有背景時，選單以外的區域要能點到下方內容。
+          pointerEvents: showBackdrop ? "auto" : "none",
+          "& > *": { pointerEvents: "auto" },
           pt: "calc(var(--template-frame-height, 0px) + 28px)",
           transition: theme.transitions.create(
             ["backdrop-filter", "background-color"],
-            {
-              duration: theme.transitions.duration.shorter,
-            },
+            { duration: theme.transitions.duration.shorter },
           ),
         })}
       >

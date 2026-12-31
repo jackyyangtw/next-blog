@@ -66,6 +66,36 @@ export const primitiveTokens = {
       800: "hsl(0, 95%, 12%)",
       900: "hsl(0, 93%, 6%)",
     },
+    sunset: {
+      50: "hsl(334, 100%, 97%)",
+      100: "hsl(334, 100%, 94%)",
+      200: "hsl(334, 100%, 88%)",
+      300: "hsl(334, 100%, 80%)",
+      400: "hsl(334, 100%, 72%)",
+      500: "hsl(334, 85%, 62%)",
+      600: "hsl(334, 78%, 52%)",
+      700: "hsl(333, 75%, 41%)",
+      800: "hsl(332, 72%, 24%)",
+      900: "hsl(331, 68%, 14%)",
+    },
+    dusk: {
+      50: "hsl(280, 30%, 97%)",
+      100: "hsl(280, 24%, 94%)",
+      200: "hsl(280, 18%, 88%)",
+      300: "hsl(278, 16%, 80%)",
+      400: "hsl(265, 18%, 71%)",
+      500: "hsl(275, 14%, 44%)",
+      600: "hsl(279, 14%, 38%)",
+      700: "hsl(270, 20%, 25%)",
+      800: "hsl(263, 31%, 10%)",
+      900: "hsl(258, 33%, 6%)",
+    },
+    coral: {
+      100: "hsl(24, 100%, 90%)",
+      200: "hsl(24, 100%, 81%)",
+      300: "hsl(23, 100%, 71%)",
+      700: "hsl(20, 83%, 36%)",
+    },
   },
   radius: { sm: 8, md: 12, lg: 20, xl: 24, full: 999 },
   space: {
@@ -95,7 +125,8 @@ export const primitiveTokens = {
   },
 } as const;
 
-const { brand, gray, green, orange, red } = primitiveTokens.color;
+const { brand, coral, dusk, gray, green, orange, red, sunset } =
+  primitiveTokens.color;
 
 export const semanticTokens = {
   dark: {
@@ -129,6 +160,28 @@ export const semanticTokens = {
     secondary: gray[600],
   },
   status: { error: red[400], success: green[400], warning: orange[400] },
+} as const;
+
+/** Sunset theme used by the web app only; mobile keeps `semanticTokens`. */
+export const webSemanticTokens = {
+  dark: {
+    accentCool: brand[400],
+    accentWarm: coral[300],
+    background: dusk[900],
+    card: dusk[800],
+    foreground: "hsl(0, 0%, 100%)",
+    mutedForeground: dusk[400],
+    primary: sunset[400],
+  },
+  light: {
+    accentCool: brand[700],
+    accentWarm: coral[700],
+    background: "hsl(20, 100%, 98%)",
+    card: "hsl(0, 0%, 100%)",
+    foreground: "hsl(274, 42%, 13%)",
+    mutedForeground: dusk[600],
+    primary: sunset[700],
+  },
 } as const;
 
 export const componentTokens = {

@@ -1,5 +1,5 @@
 import type { SxProps, Theme } from "@mui/material/styles";
-import { semanticTokens } from "@jacky-dev/design-tokens";
+import { webSemanticTokens } from "@jacky-dev/design-tokens";
 
 export const feedbackPanelSx: SxProps<Theme> = {
   border: 1,
@@ -34,7 +34,7 @@ export const feedbackTextFieldSx: SxProps<Theme> = {
     px: 0.5,
   },
   "& .MuiInputLabel-root.Mui-focused": {
-    color: semanticTokens.light.primary,
+    color: webSemanticTokens.light.primary,
   },
   ".dark & .MuiInputLabel-root.Mui-focused": {
     color: "primary.main",
@@ -43,7 +43,7 @@ export const feedbackTextFieldSx: SxProps<Theme> = {
     border: "1px solid",
     borderColor: "divider",
     "&.Mui-focused": {
-      borderColor: semanticTokens.light.primary,
+      borderColor: webSemanticTokens.light.primary,
       outline: "none",
     },
     "&.MuiInputBase-multiline": {

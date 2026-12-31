@@ -2,6 +2,7 @@ import { primitiveTokens } from "@jacky-dev/design-tokens";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { cacheLife, cacheTag } from "next/cache";
+import FeaturedPostCard from "./FeaturedPostCard";
 import HomePostRow from "./HomePostRow";
 import { bodyCopySx, rem } from "./homeStyles";
 import { publicClient } from "@/sanity/lib/client";
@@ -69,11 +70,18 @@ export default async function PostsSection({
     );
   }
 
+  const [featuredPost, ...otherPosts] = posts;
+
   return (
-    <Box component="ul" sx={{ listStyle: "none", p: 0, m: 0 }}>
-      {posts.map((post) => (
-        <HomePostRow key={post._id} post={post} lng={lng} />
-      ))}
-    </Box>
+    <>
+      <FeaturedPostCard post={featuredPost} lng={lng} />
+      {otherPosts.length > 0 ? (
+        <Box component="ul" sx={{ listStyle: "none", p: 0, m: 0 }}>
+          {otherPosts.map((post) => (
+            <HomePostRow key={post._id} post={post} lng={lng} />
+          ))}
+        </Box>
+      ) : null}
+    </>
   );
 }

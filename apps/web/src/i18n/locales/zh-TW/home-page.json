@@ -4,9 +4,16 @@
     "description": "做中學，學中做。前端開發筆記。"
   },
   "hero": {
-    "title_line_1": "我是 Jacky，",
-    "title_line_2": "這裡是我的前端筆記。",
-    "philosophy": "把複雜的前端問題，拆成可以維護的程式碼。",
+    "intro": "我是 Jacky，這裡是我的前端筆記。",
+    "title_lead": "把複雜的前端問題，\n拆成",
+    "title_accent": "可以維護",
+    "title_tail": "的程式碼。",
+    "diagram": {
+      "label": "示意圖：把混在 Dashboard.tsx 的程式碼，拆成 useOrders.ts、uiStore.ts 和 OrderTable.tsx 三個檔案",
+      "server": "伺服器資料",
+      "ui": "畫面狀態",
+      "view": "只管畫面"
+    },
     "exploring": "Currently exploring",
     "description": "寫下 React、Next.js 與 TypeScript 開發時遇到的問題，也記錄取捨和踩坑後的修正。",
     "cta": "閱讀所有文章"
