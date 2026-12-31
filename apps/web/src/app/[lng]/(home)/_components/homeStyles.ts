@@ -76,6 +76,43 @@ export const homeRootSx = {
     "& h3": { transition: "color 200ms ease" },
     "&:hover h3, &:focus-visible h3": accentSx,
   },
+  "& .home-featured-link": {
+    display: "grid",
+    gridTemplateColumns: "minmax(0, 1fr)",
+    alignItems: "center",
+    gap: {
+      xs: rem(primitiveTokens.space.lg),
+      md: rem(primitiveTokens.space["2xl"]),
+    },
+    paddingBlock: rem(primitiveTokens.space.xl),
+    color: "text.primary",
+    textDecoration: "none",
+    "&[data-has-banner='true']": {
+      gridTemplateColumns: {
+        xs: "minmax(0, 1fr)",
+        md: "repeat(2, minmax(0, 1fr))",
+      },
+    },
+    "& h3": { transition: "color 200ms ease" },
+    "&:hover h3, &:focus-visible h3": accentSx,
+    "&:focus-visible": {
+      outline: "2px solid var(--template-palette-text-primary)",
+      outlineOffset: 4,
+    },
+    "&:active": { opacity: 0.7 },
+  },
+  "& .home-accent": accentSx,
+  "@keyframes home-split": {
+    from: {
+      opacity: 0,
+      transform: "translateY(var(--home-split-offset))",
+    },
+    to: { opacity: 1, transform: "none" },
+  },
+  "& .home-split-file": {
+    animation:
+      "home-split 700ms cubic-bezier(0.16, 1, 0.3, 1) var(--home-split-delay) both",
+  },
   "& .home-section-number": {
     ...accentSx,
     fontFamily: primitiveTokens.fontFamily.monospace.join(", "),
@@ -83,20 +120,14 @@ export const homeRootSx = {
     fontWeight: 400,
     lineHeight: 1.4,
   },
-  "& .home-principle-number": {
-    color: "text.secondary",
-    fontFamily: primitiveTokens.fontFamily.monospace.join(", "),
-    fontSize: rem(primitiveTokens.typography.caption),
-    fontWeight: 400,
-  },
   "& .home-text-link:focus-visible, & .home-post-link:focus-visible": {
     outline: "2px solid var(--template-palette-text-primary)",
     outlineOffset: 4,
   },
   "& .home-text-link:active, & .home-post-link:active": { opacity: 0.7 },
   "@media (prefers-reduced-motion: reduce)": {
-    "& .home-text-link, & .home-post-link, & .home-post-link h3": {
-      transition: "none",
-    },
+    "& .home-text-link, & .home-post-link, & .home-post-link h3, & .home-featured-link h3":
+      { transition: "none" },
+    "& .home-split-file": { animation: "none" },
   },
 } satisfies SxProps<Theme>;

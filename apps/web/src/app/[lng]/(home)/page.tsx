@@ -156,7 +156,7 @@ export default async function Home({ params }: HomeProps) {
           __html: stringifyStructuredData(structuredData),
         }}
       />
-      <Intro lng={lng} />
+      <Intro key="intro" lng={lng} />
     </>
   );
 }
