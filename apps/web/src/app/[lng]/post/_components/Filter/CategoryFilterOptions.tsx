@@ -7,7 +7,7 @@ import ListItemText from "@mui/material/ListItemText";
 import Typography from "@mui/material/Typography";
 import { type Theme } from "@mui/material/styles";
 
-import { semanticTokens } from "@jacky-dev/design-tokens";
+import { webSemanticTokens } from "@jacky-dev/design-tokens";
 import type { CategoryDoc } from "@/schema/type/category";
 import { readableAccentSx } from "@/theme/readableAccent";
 
@@ -114,7 +114,7 @@ export default function CategoryFilterOptions({
 
 function categoryItemStyles(theme: Theme) {
   const primary = (theme.vars || theme).palette.primary.main;
-  const lightPrimary = semanticTokens.light.primary;
+  const lightPrimary = webSemanticTokens.light.primary;
 
   return {
     border: "1px solid transparent",

@@ -1,4 +1,4 @@
-import { primitiveTokens } from "@jacky-dev/design-tokens";
+import { primitiveTokens, webSemanticTokens } from "@jacky-dev/design-tokens";
 import Box from "@mui/material/Box";
 import { rem } from "../homeStyles";
 import type { HomePageT } from "./types";
@@ -28,10 +28,15 @@ const SEPARATED_FILES = [
   },
 ] as const;
 
+const { dark, light } = webSemanticTokens;
+
 const CONCERN_COLORS = {
-  server: "primary.main",
-  ui: "warning.main",
-  view: "text.secondary",
+  server: {
+    bgcolor: light.accentCool,
+    ".dark &": { bgcolor: dark.accentCool },
+  },
+  ui: { bgcolor: light.accentWarm, ".dark &": { bgcolor: dark.accentWarm } },
+  view: { bgcolor: light.primary, ".dark &": { bgcolor: dark.primary } },
 } as const;
 
 const codeSx = {
@@ -50,7 +55,7 @@ function ConcernMarker({ concern }: { concern: keyof typeof CONCERN_COLORS }) {
         width: 8,
         height: 8,
         borderRadius: "2px",
-        bgcolor: CONCERN_COLORS[concern],
+        ...CONCERN_COLORS[concern],
       }}
     />
   );

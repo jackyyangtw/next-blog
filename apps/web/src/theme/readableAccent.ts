@@ -1,6 +1,6 @@
-import { semanticTokens } from "@jacky-dev/design-tokens";
+import { webSemanticTokens } from "@jacky-dev/design-tokens";
 
 export const readableAccentSx = {
-  color: semanticTokens.light.primary,
+  color: webSemanticTokens.light.primary,
   ".dark &": { color: "primary.main" },
 } as const;

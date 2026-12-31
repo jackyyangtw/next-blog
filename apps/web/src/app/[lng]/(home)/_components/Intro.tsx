@@ -7,6 +7,7 @@ import ApproachSection from "./IntroParts/ApproachSection";
 import FeaturedPostsSection from "./IntroParts/FeaturedPostsSection";
 import HeroSection from "./IntroParts/HeroSection";
 import HomeFooterSection from "./IntroParts/HomeFooterSection";
+import SunsetBanner from "./IntroParts/SunsetBanner";
 import TechStackSection from "./IntroParts/TechStackSection";
 
 interface IntroProps {
@@ -32,6 +33,7 @@ export default async function Intro({ lng }: IntroProps) {
         mx: { xs: 0, sm: rem(-primitiveTokens.space.sm), md: 0 },
       }}
     >
+      <SunsetBanner />
       <HeroSection lng={lng} t={t} />
       <FeaturedPostsSection lng={lng} t={t} />
       <ApproachSection t={t} />

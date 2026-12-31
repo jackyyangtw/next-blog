@@ -1,5 +1,6 @@
 "use client";
 
+import { webSemanticTokens } from "@jacky-dev/design-tokens";
 import type { ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import Dialog from "@mui/material/Dialog";
@@ -30,7 +31,7 @@ export default function PostModal({ children }: PostModalProps) {
       slotProps={{
         backdrop: {
           sx: (theme) => ({
-            backgroundColor: "rgba(15, 23, 42, 0.34)",
+            backgroundColor: alpha(theme.palette.grey[900], 0.34),
             backdropFilter: "blur(10px)",
             ...theme.applyStyles("dark", {
               backgroundColor: "rgba(0, 0, 0, 0.78)",
@@ -41,16 +42,15 @@ export default function PostModal({ children }: PostModalProps) {
           sx: (theme) => ({
             borderRadius: 2,
             border: `1px solid ${alpha(theme.palette.grey[900], 0.1)}`,
-            backgroundColor: "hsl(220, 35%, 98%)",
+            backgroundColor: webSemanticTokens.light.card,
             backgroundImage: [
               `radial-gradient(circle at 18% 0%, ${alpha(theme.palette.primary.light, 0.26)} 0%, transparent 34%)`,
               `linear-gradient(180deg, ${alpha(theme.palette.common.white, 0.92)} 0%, ${alpha(theme.palette.grey[100], 0.9)} 100%)`,
             ].join(", "),
-            boxShadow:
-              "0 28px 80px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(255,255,255,0.74)",
+            boxShadow: `0 28px 80px ${alpha(theme.palette.grey[900], 0.22)}, 0 0 0 1px rgba(255,255,255,0.74)`,
             ...theme.applyStyles("dark", {
               borderColor: alpha(theme.palette.primary.light, 0.16),
-              backgroundColor: "hsl(222, 28%, 8%)",
+              backgroundColor: webSemanticTokens.dark.card,
               backgroundImage: [
                 `radial-gradient(circle at 18% 0%, ${alpha(theme.palette.primary.main, 0.12)} 0%, transparent 32%)`,
                 `linear-gradient(180deg, ${alpha(theme.palette.common.white, 0.045)} 0%, transparent 26%)`,

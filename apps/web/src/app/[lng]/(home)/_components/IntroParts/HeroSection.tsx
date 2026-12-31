@@ -24,7 +24,7 @@ export default function HeroSection({ lng, t }: { lng: Locale; t: HomePageT }) {
           lg: rem(primitiveTokens.space["4xl"]),
         },
         pt: {
-          xs: rem(primitiveTokens.space.md),
+          xs: rem(primitiveTokens.space.xl),
           md: rem(primitiveTokens.space["2xl"]),
         },
         pb: {
